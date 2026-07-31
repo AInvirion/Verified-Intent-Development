@@ -54,7 +54,7 @@ For complex or high-risk code, use structured specification documents. Here's a 
 **Author:** [Your name]
 **Date:** [Date]
 **Risk Level:** [High Trust / Moderate / Guarded / Minimal]
-**Risk Score:** [0-47] (See Appendix D)
+**Risk Score:** [7-45] (See Appendix D)
 
 ### Purpose
 [1-2 sentences: What problem does this code solve?]

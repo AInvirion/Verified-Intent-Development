@@ -39,6 +39,18 @@ Regularly ask:
 - When problems occur, were they in code we classified as high-risk?
 - If high-risk problems come from "low-risk" code, our classification is wrong.
 
+### What to Measure
+
+Calibration works better with a few concrete numbers than with impressions. Useful signals:
+
+- **Escaped-defect severity:** what got past verification, and how bad was it?
+- **Verification rejection rate:** how often does verification actually reject or change code? Near zero suggests it has become a rubber stamp.
+- **False-positive burden:** how much verification effort finds nothing? Some is healthy; too much means over-verification.
+- **Rollback success:** when you had to roll back, did it work as planned?
+- **Review effort:** actual time spent per trust level, compared to the estimates.
+
+Track these per trust level. If Tier 1 code keeps producing serious escaped defects, the scoring is miscalibrated, not just unlucky.
+
 ### Calibration Triggers
 
 Recalibrate when:

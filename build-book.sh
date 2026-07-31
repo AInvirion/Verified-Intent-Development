@@ -19,7 +19,7 @@ DOCS_DIR="docs"
 BOOK_TITLE="Verified Intent Development"
 BOOK_SUBTITLE="A Methodology for the Age of AI-Augmented Software Development"
 AUTHOR="Oscar Valenzuela"
-VERSION="First Edition - December 2025"
+VERSION="v2 (Revised) - July 2026"
 
 # Chapter order (matching README structure)
 CHAPTERS=(

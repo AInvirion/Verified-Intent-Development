@@ -17,7 +17,7 @@
 | Low | Trivial impact, easily reversible, internal | Basic: Read, check intent, run automated tests |
 | Medium | Moderate impact, standard production code | Standard: + trace logic, test edges, check integration |
 | High | Significant impact, important systems | Deep: + adversarial testing, security review, peer review |
-| Critical | Severe impact, security/financial/safety | Intensive: + formal verification, multiple reviewers, documentation |
+| Critical | Severe impact, security/financial/safety | Intensive: + threat modeling, mutation testing, multiple reviewers, documentation, formal verification where it applies |
 
 ## Intent Specification Template
 
