@@ -135,7 +135,7 @@
                     ╱   MINIMAL   ╲              • Compliance-required
                    ╱     TRUST     ╲
                   ╱                 ╲            Time: 1-3+ hours
-                 ╱    (31-47 pts)    ╲           + Peer review
+                 ╱    (31-45 pts)    ╲           + Peer review
                 ╱═══════════════════════╲        + Production testing
                ╱                         ╲
               ╱                           ╲
@@ -153,7 +153,7 @@
   ╱                                                       ╲
  ╱                      HIGH TRUST                         ╲ MODERATE TRUST
 ╱                                                           ╲ ═══════════════
-╱                    (0-10 pts)                              ╲ • Standard features
+╱                    (7-10 pts)                              ╲ • Standard features
 ╱═══════════════════════════════════════════════════════════════╲ • Internal tools
                                                                  • Refactoring
 
@@ -181,7 +181,7 @@
 Risk Score = (Impact × 3) + (Reversibility × 2) + (Exposure × 2) + Compliance
 
 Each factor: 1-5 (Compliance: 0-10)
-Total range: 0-47 points
+Total range: 7-45 points
 ```
 
 **The Principle:**

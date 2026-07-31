@@ -52,7 +52,7 @@ START: Code generated (by AI or human)
 ├─→ Calculate Risk Score:
 │   Risk = (Impact × 3) + (Reversibility × 2) + (Exposure × 2) + Compliance
 │   │
-│   ├─→ Score 0-10
+│   ├─→ Score 7-10
 │   │   └─→ HIGH TRUST
 │   │       Verification: 5-10 minutes
 │   │       - Read and understand
@@ -78,7 +78,7 @@ START: Code generated (by AI or human)
 │   │       - Performance consideration
 │   │       - Peer review recommended
 │   │
-│   └─→ Score 31-47
+│   └─→ Score 31-45
 │       └─→ MINIMAL TRUST
 │           Verification: 1-3 hours + peer review
 │           - All Guarded Trust checks
@@ -91,7 +91,7 @@ START: Code generated (by AI or human)
 │
 ├─→ ESCALATION CHECK:
 │   │
-│   └─→ Is ANY dimension ≥ 4?
+│   └─→ Is Impact, Reversibility, or Exposure = 5?
 │       OR Is Compliance ≥ 6?
 │       │
 │       ├─→ YES → Escalate to next trust level

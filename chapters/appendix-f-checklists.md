@@ -154,7 +154,7 @@ These checklists ensure you don't skip critical verification steps. Print and us
 
 ## Checklist 5: Minimal Trust Verification
 
-**Use for Risk Score 31-47 (in addition to Guarded Trust Verification)**
+**Use for Risk Score 31-45 (in addition to Guarded Trust Verification)**
 
 **Mandatory Reviews:**
 - [ ] At least 2 developers have reviewed this code
@@ -482,12 +482,12 @@ These checklists are starting points. Your team should:
 │ ☐ Test edge cases                     │
 │                                        │
 │ THEN by risk score:                   │
-│  0-10: Basic verification (10 min)    │
+│  7-10: Basic verification (10 min)    │
 │ 11-20: + Security & integration (30m) │
 │ 21-30: + Adversarial testing (60m)    │
-│ 31-47: + Peer review & sign-off (2h+) │
+│ 31-45: + Peer review & sign-off (2h+) │
 │                                        │
-│ ANY dimension ≥4 → Escalate trust     │
+│ I/R/E = 5 or C ≥ 6 → Escalate trust   │
 └────────────────────────────────────────┘
 ```
 
@@ -549,7 +549,7 @@ These checklists are starting points. Your team should:
 [Brief summary of change]
 
 AI-assisted: [Yes/No, tool used]
-Risk Score: [0-47] (Trust Level: [High/Moderate/Guarded/Minimal])
+Risk Score: [7-45] (Trust Level: [High/Moderate/Guarded/Minimal])
 
 Verification:
 - [List key verification steps performed]

@@ -151,7 +151,7 @@ Use for moderate-to-high risk tasks:
 
 **Code Location:** [File/function/module]
 **Generated:** [Date/time]
-**Risk Score:** [0-10]
+**Risk Score:** [7-10]
 
 ### Basic Checks
 - [ ] Code reads clearly
@@ -321,7 +321,7 @@ Use for moderate-to-high risk tasks:
 
 **Code Location:** [File/function/module]
 **Generated:** [Date/time]
-**Risk Score:** [31-47]
+**Risk Score:** [31-45]
 
 ### Code Deep Dive
 - [ ] Line-by-line review with justification for every decision
@@ -448,17 +448,19 @@ Use for moderate-to-high risk tasks:
 **Rationale:** [Why this score?]
 
 #### 4. Compliance (Score 0-10)
-**Question:** Are there regulatory, legal, or compliance requirements?
+**Question:** What obligations and consequences apply to this specific change?
 
-0 = No compliance requirements
-2 = Internal policies only
-4 = Industry best practices (PCI DSS for non-payment code)
-6 = Regulatory requirements (HIPAA, GDPR, SOX for non-critical)
-8 = Direct compliance impact (payment processing, PHI, financial reporting)
-10 = Existential compliance risk (FDA medical devices, financial transactions)
+0 = No regulated data or special obligations in scope
+2 = Internal policies and industry best practices only
+4 = Regulated data or documented controls in scope
+6 = Mandatory approvals or audit evidence required
+8 = Violations carry severe penalties or mandatory reporting
+10 = Existential compliance risk (violations could end the business)
+
+Score the obligations that apply to this change, not the name of a regime. The same regulation can score differently depending on what the change touches.
 
 **Score:** ___ / 10
-**Rationale:** [Which regulations apply?]
+**Rationale:** [Which obligations apply, and why this level?]
 
 ### Risk Calculation
 
@@ -474,10 +476,10 @@ Compliance:    ___     = ___
 
 ### Trust Level Assignment
 
-- **0-10:** High Trust (5-10 min verification)
+- **7-10:** High Trust (5-10 min verification)
 - **11-20:** Moderate Trust (15-30 min verification)
 - **21-30:** Guarded Trust (30-60 min verification)
-- **31-47:** Minimal Trust (1-3+ hours + peer review)
+- **31-45:** Minimal Trust (1-3+ hours + peer review)
 
 **Trust Level:** ___________________
 
@@ -514,7 +516,7 @@ Based on trust level, I will:
 Provenance: <AI-generated | Human-written | AI-assisted | Migrated>
 Verification: <High Trust | Moderate | Guarded | Minimal>
 Verified-by: <your-username>
-Risk-score: <0-47>
+Risk-score: <7-45>
 Time-spent: <verification time>
 
 [Optional: Issues found and addressed]

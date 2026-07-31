@@ -32,15 +32,17 @@ Risk in software has multiple dimensions:
 
 ### The Trust Spectrum
 
-VID defines a spectrum of trust levels:
+VID defines a spectrum of trust levels, also numbered Tier 1 through Tier 4:
 
-**High Trust (minimal verification):** AI output accepted with automated checks only. Appropriate for low-risk, easily reversible code.
+**High Trust / Tier 1 (minimal verification):** AI output accepted with automated checks only. Appropriate for low-risk, easily reversible code.
 
-**Moderate Trust (standard verification):** AI output reviewed for functional correctness. Appropriate for typical production code.
+**Moderate Trust / Tier 2 (standard verification):** AI output reviewed for functional correctness. Appropriate for typical production code.
 
-**Guarded Trust (thorough verification):** AI output reviewed in depth for correctness, security, and maintainability. Appropriate for important code.
+**Guarded Trust / Tier 3 (thorough verification):** AI output reviewed in depth for correctness, security, and maintainability. Appropriate for important code.
 
-**Minimal Trust (intensive verification):** AI used only for suggestions. Human writes or extensively rewrites all code. Multiple reviewers. Appropriate for high-risk code.
+**Minimal Trust / Tier 4 (intensive verification):** AI used only for suggestions. Human writes or extensively rewrites all code. Multiple reviewers. Appropriate for high-risk code.
+
+The names describe how much unverified trust the situation allows, not how much you should trust the output. High Trust is not permission to skip reading the code. When in doubt, refer to a level by its tier number.
 
 ### Scoring Before Trusting
 
@@ -57,13 +59,13 @@ Risk Score = (Impact × 3) + (Reversibility × 2) + (Exposure × 2) + Compliance
 | Exposure       | 1-5   | 10               |
 | Compliance     | 0-10  | 10               |
 
-Trust levels map to total scores:
-- **0-10:** High Trust
-- **11-20:** Moderate Trust
-- **21-30:** Guarded Trust
-- **31-47:** Minimal Trust
+The score ranges from 7 to 45 (Impact, Reversibility, and Exposure each start at 1). Trust levels map to total scores:
+- **7-10:** High Trust (Tier 1)
+- **11-20:** Moderate Trust (Tier 2)
+- **21-30:** Guarded Trust (Tier 3)
+- **31-45:** Minimal Trust (Tier 4)
 
-Escalate to the next level if Impact, Reversibility, or Exposure scores 4 or higher, OR if Compliance is 6+ (regulated domains). The quick calculation keeps risk discussions objective in the moment while Appendix D provides the deeper rubric.
+Escalate to the next level if Impact, Reversibility, or Exposure scores 5, OR if Compliance is 6+ (mandatory approvals or audit evidence in scope). The score is a routing aid, not a measure of assurance: it decides how much verification the change gets, and a human stays accountable for accepting the result. Appendix D provides the deeper rubric.
 
 ### Calibrating Trust
 

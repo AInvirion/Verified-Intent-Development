@@ -82,6 +82,12 @@ This works when:
 
 Regardless of maturity level, effective provenance tracking follows these principles:
 
+#### Prefer Durable Records
+
+Commit and PR history is append-only: a provenance note recorded there stays true forever, because it describes that change at that moment. A comment inside a source file describes the file, and files change. After a dozen edits by different hands, a `@provenance ai-generated` comment naming a model or author is likely wrong, and stale metadata is worse than none because it creates false confidence.
+
+So anchor provenance where it can't rot: commit messages, PR descriptions, and retained verification records (review notes, test evidence, sign-offs). Use in-source markers only as secondary hints, and expect them to go stale.
+
 #### Make It Hard to Forget
 
 Don't rely on memory. Use automation:
@@ -148,6 +154,8 @@ Provenance:
 ```
 
 ### Code Comments
+
+Code comments are the least durable place to record provenance: they describe the file as it was, and the file will change. Prefer the commit and PR records above as the source of truth. That said, comments can still be useful for intent and limitations, which stay relevant as long as the code does.
 
 For non-trivial AI-generated code:
 

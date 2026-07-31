@@ -6,7 +6,7 @@ After every code generation, perform a verification ritual. The depth varies by 
 
 ### The High Trust Ritual
 
-For low-risk code (risk score 0-10):
+For low-risk code (risk score 7-10):
 
 1. **Read the code.** Actually read it, don't skim.
 2. **Verify against intent.** Does this do what you specified?
@@ -41,11 +41,11 @@ This takes 30-60 minutes.
 
 ### The Minimal Trust Ritual
 
-For high-risk code (risk score 31-47):
+For high-risk code (risk score 31-45):
 
 1. **Complete the Guarded Trust ritual.**
 2. **Independent review.** Have another person review independently.
-3. **Formal verification.** Apply relevant security tools, static analysis, etc.
+3. **Deep analysis.** Apply relevant security tools, static analysis, and mutation testing. Consider formal verification only where the logic is critical and the tooling exists for it.
 4. **Documentation.** Document the code's behavior, limitations, and security considerations.
 5. **Provenance documentation.** Record how this code was generated and verified.
 

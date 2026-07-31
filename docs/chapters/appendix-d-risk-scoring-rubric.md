@@ -52,16 +52,20 @@ This rubric provides a systematic method for assessing code risk and determining
 
 ### 4. Compliance (C)
 
-**Question:** What regulatory or legal requirements apply?
+**Question:** What obligations and consequences apply to this specific change?
 
-| Score | Regulatory Burden | Description | Examples |
-|-------|-------------------|-------------|----------|
-| **0** | None | No special compliance requirements | Internal tooling, general business logic |
-| **2** | Basic | Industry best practices apply | Standard web security, data retention policies |
-| **4** | Moderate | Specific regulations apply | GDPR (personal data), accessibility requirements, SOC2 controls |
-| **6** | Significant | Strict regulatory oversight | HIPAA (healthcare), PCI-DSS (payment cards), SOX (financial reporting) |
-| **8** | Critical | Severe penalties for violations | FDA (medical devices), financial trading regulations, safety-critical systems |
-| **10** | Existential | Violations could end business | Critical infrastructure, life-safety systems, national security |
+Score the obligations that actually apply to the change, not the name of a regime. The same regulation can score differently depending on what data the change touches and which controls it affects. A logging tweak in a GDPR-covered product might be a 2; a change to consent handling in the same product might be a 6.
+
+| Score | Obligation Level | Description | Examples |
+|-------|------------------|-------------|----------|
+| **0** | None | No regulated data or special obligations in scope | Internal tooling, general business logic |
+| **2** | Basic | Industry best practices apply, no formal obligations tied to this change | Standard web security, data retention policies |
+| **4** | Moderate | Regulated data or documented controls in scope | Personal data covered by privacy law, accessibility requirements, audited security controls |
+| **6** | Significant | Mandatory approvals or audit evidence required, strict oversight | Health records, cardholder data, financial reporting controls |
+| **8** | Critical | Violations carry severe penalties or mandatory reporting | Medical device software, trading systems, safety functions |
+| **10** | Existential | Violations could end the business | Critical infrastructure, life-safety systems, national security |
+
+**A note on named regimes:** GDPR, HIPAA, PCI-DSS and similar are useful signals, but their severity depends on scope, the data involved, and the system's role. SOC 2 is an assurance framework rather than a regulation; if it matters to your organization, score the impact on audited controls, not the label.
 
 ---
 
@@ -79,18 +83,24 @@ Risk Score = (I × 3) + (R × 2) + (E × 2) + C
 - **Exposure (2×)**: Determines blast radius
 - **Compliance (1×)**: No multiplier needed (scale is already 0-10 vs. 1-5 for other dimensions)
 
-**Range:** 0 (minimal risk) to 47 (maximum risk)
+**Range:** 7 (minimal risk) to 45 (maximum risk). The minimum is 7, not 0, because Impact, Reversibility, and Exposure each start at 1.
+
+**The score is a routing aid, not an assurance result.** It routes a change to a verification tier. It does not measure how safe the code is, and a completed ritual does not certify the code as correct. A human stays accountable for the accept/reject decision, and the escalation rules below override the arithmetic.
 
 ---
 
 ## Trust Level Mapping
 
-| Risk Score | Trust Level | Verification Ritual | Time Investment |
+| Risk Score | Trust Level | Verification Ritual | Typical Effort |
 |------------|-------------|-------------------|-----------------|
-| **0-10** | **High Trust** | High Trust Ritual | 5-10 minutes |
-| **11-20** | **Moderate Trust** | Moderate Trust Ritual | 15-30 minutes |
-| **21-30** | **Guarded Trust** | Guarded Trust Ritual | 30-60 minutes |
-| **31-47** | **Minimal Trust** | Minimal Trust Ritual | 1-3 hours + peer review |
+| **7-10** | **High Trust (Tier 1)** | High Trust Ritual | 5-10 minutes |
+| **11-20** | **Moderate Trust (Tier 2)** | Moderate Trust Ritual | 15-30 minutes |
+| **21-30** | **Guarded Trust (Tier 3)** | Guarded Trust Ritual | 30-60 minutes |
+| **31-45** | **Minimal Trust (Tier 4)** | Minimal Trust Ritual | 1-3 hours + peer review |
+
+**On the names:** the trust level describes how much unverified trust the risk context allows, not how much you should trust the output. "High Trust" is not permission to skip reading the code; every tier requires reading and understanding what you ship.
+
+**On the times:** these are starting estimates, not guarantees. They assume a small change in a system you know, with reasonable testability. Scale them up for large diffs, unfamiliar code, hard-to-test logic, or a reviewer new to the area. Finishing the ritual fast does not mean the code is verified; the exit criterion is understanding, not elapsed time.
 
 ---
 
@@ -100,24 +110,26 @@ This table consolidates the risk scoring (from above), verification rituals (fro
 
 | Trust Level | Risk Score | Verification Ritual | Key Mandatory Requirements | Estimated Effort |
 |-------------|------------|---------------------|---------------------------|------------------|
-| **High** | 0–10 | High Trust Ritual | Manual read, verify vs. intent, run automated tests, 1 edge case. | 5–10 min |
-| **Moderate** | 11–20 | Moderate Trust Ritual | All High, plus: Input partitioning, error handling review, integration check. | 15–30 min |
-| **Guarded** | 21–30 | Guarded Trust Ritual | All Moderate, plus: STRIDE threat analysis, adversarial testing, peer review. | 30–60 min |
-| **Minimal** | 31–47 | Minimal Trust Ritual | All Guarded, plus: 2+ peer reviewers, security specialist, mutation testing >90%. | 1–3+ hours |
+| **High (Tier 1)** | 7–10 | High Trust Ritual | Manual read, verify vs. intent, run automated tests, 1 edge case. | 5–10 min |
+| **Moderate (Tier 2)** | 11–20 | Moderate Trust Ritual | All High, plus: Input partitioning, error handling review, integration check. | 15–30 min |
+| **Guarded (Tier 3)** | 21–30 | Guarded Trust Ritual | All Moderate, plus: STRIDE threat analysis, adversarial testing, peer review. | 30–60 min |
+| **Minimal (Tier 4)** | 31–45 | Minimal Trust Ritual | All Guarded, plus: 2+ peer reviewers, security specialist, mutation testing >90%. | 1–3+ hours |
 
 ### Universal Escalation Rules
 
 **Regardless of the total Risk Score, you must move to the next highest Trust Level if any of the following triggers are met:**
 
-- **Dimension Severity:** Any single dimension (Impact, Reversibility, or Exposure) is ≥ 4.
-- **Regulatory Sensitivity:** The Compliance score is ≥ 6 (e.g., HIPAA, PCI-DSS, SOX).
+- **Dimension Severity:** Impact, Reversibility, or Exposure is at its maximum (5).
+- **Regulatory Sensitivity:** The Compliance score is ≥ 6 (mandatory approvals or audit evidence in scope).
 - **Critical Failure Mode:** If Impact = 5, the task defaults immediately to the Minimal Trust Ritual regardless of other scores.
+
+Escalations are overrides on the arithmetic, and they only go one way. A high score can never be argued back down by the formula; a low score can always be escalated by judgment.
 
 ---
 
 ## Verification Requirements by Trust Level
 
-### High Trust (Score 0-10)
+### High Trust (Score 7-10)
 - Read and understand the code
 - Verify against intent specification
 - Run automated tests (linting, type checking)
@@ -147,7 +159,7 @@ This table consolidates the risk scoring (from above), verification rituals (fro
 
 **Skip:** Formal methods, external audit (unless compliance requires)
 
-### Minimal Trust (Score 31-47)
+### Minimal Trust (Score 31-45)
 **Everything in Guarded Trust, plus:**
 - **Mandatory** peer review (minimum 1, prefer 2+ reviewers)
 - Security specialist review if available
@@ -213,7 +225,7 @@ This table consolidates the risk scoring (from above), verification rituals (fro
 - **Impact (I):** 5 (financial loss if wrong)
 - **Reversibility (R):** 4 (money already sent, hard to recover)
 - **Exposure (E):** 4 (affects all customers who request refunds)
-- **Compliance (C):** 6 (PCI-DSS, financial regulations)
+- **Compliance (C):** 6 (cardholder data and financial obligations in scope)
 
 **Calculation:** (5×3) + (4×2) + (4×2) + 6 = **37**
 
@@ -241,7 +253,7 @@ This table consolidates the risk scoring (from above), verification rituals (fro
 - **Exposure (E):** 4 (affects all API users)
 - **Compliance (C):** 2 (standard data handling)
 
-**Calculation:** (3×3) + (2×2) + (4×2) + 2 = **24**
+**Calculation:** (3×3) + (2×2) + (4×2) + 2 = **23**
 
 **Result:** **Guarded Trust** — 45-60 minutes
 - Understand cache eviction algorithm deeply
@@ -263,7 +275,7 @@ This table consolidates the risk scoring (from above), verification rituals (fro
 **Example:** Internal tool (E=2) with potential data loss (R=5)
 
 **Rule:** **Escalate to next trust level** when:
-- Impact, Reversibility, or Exposure ≥ 4, regardless of total score
+- Impact, Reversibility, or Exposure is 5, regardless of total score
 - Compliance ≥ 6
 - Impact = 5 (always Minimal Trust)
 
@@ -355,7 +367,7 @@ This table consolidates the risk scoring (from above), verification rituals (fro
 
 ## Customization Guidelines
 
-> **⚠️ Advanced Topic:** The standard rubric (0-10, 11-20, 21-30, 31-47) is the recommended starting point for all teams. Only customize after using the standard rubric for at least 3 months and gathering data about your specific context.
+> **⚠️ Advanced Topic:** The standard rubric (7-10, 11-20, 21-30, 31-45) is the recommended starting point for all teams. Only customize after using the standard rubric for at least 3 months and gathering data about your specific context.
 
 **This rubric is a starting point.** Adapt it to your context only if data shows systematic miscalibration:
 
@@ -375,10 +387,10 @@ Risk Score = (I × 3) + (R × 2) + (E × 2) + (C × 1.5)
 
 **Example conservative adjustment:**
 ```
-0-8:   High Trust      (instead of 0-10)
+7-8:   High Trust      (instead of 7-10)
 9-18:  Moderate Trust  (instead of 11-20)
 19-28: Guarded Trust   (instead of 21-30)
-29+:   Minimal Trust   (instead of 31-47)
+29+:   Minimal Trust   (instead of 31-45)
 ```
 
 **Never use different thresholds across team members.** Team-wide consistency is more important than individual calibration preferences.
@@ -438,13 +450,17 @@ Print this for your desk:
 │ COMPLIANCE (C): 0=none → 10=existential         │
 │                                                 │
 │ SCORE = (I×3) + (R×2) + (E×2) + C               │
+│ Range: 7 (minimum) to 45 (maximum)              │
 │                                                 │
-│  0-10: High Trust      (5-10 min)               │
-│ 11-20: Moderate Trust  (15-30 min)              │
-│ 21-30: Guarded Trust   (30-60 min)              │
-│ 31-47: Minimal Trust   (1-3 hr + review)        │
+│  7-10: High Trust     Tier 1 (5-10 min)         │
+│ 11-20: Moderate Trust Tier 2 (15-30 min)        │
+│ 21-30: Guarded Trust  Tier 3 (30-60 min)        │
+│ 31-45: Minimal Trust  Tier 4 (1-3 hr + review)  │
 │                                                 │
-│ ESCALATE if I/R/E >= 4 OR Compliance >= 6      │
+│ Times are starting estimates. Scale for change  │
+│ size, complexity, testability, and familiarity. │
+│                                                 │
+│ ESCALATE if I/R/E = 5 OR Compliance >= 6       │
 │ WHEN UNSURE: Round up, ask team, verify more   │
 └─────────────────────────────────────────────────┘
 ```

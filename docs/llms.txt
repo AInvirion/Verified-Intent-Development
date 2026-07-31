@@ -41,10 +41,12 @@ The level of verification should match the level of risk. Not all code deserves 
 
 Risk is scored across four dimensions (see Risk Scoring section below). The result maps to a trust level that determines verification depth:
 
-- **High Trust** (score 0-10): Automated checks, brief review
-- **Moderate Trust** (score 11-20): Systematic edge case testing, basic security review
-- **Guarded Trust** (score 21-30): Adversarial testing, security audit, peer review
-- **Minimal Trust** (score 31-47): Formal verification, multiple reviewers, sign-offs
+- **High Trust / Tier 1** (score 7-10): Automated checks, brief review
+- **Moderate Trust / Tier 2** (score 11-20): Systematic edge case testing, basic security review
+- **Guarded Trust / Tier 3** (score 21-30): Adversarial testing, security audit, peer review
+- **Minimal Trust / Tier 4** (score 31-45): Deep analysis, mutation testing, multiple reviewers, sign-offs
+
+The names describe how much unverified trust the risk context allows, not how much to trust the output. "High Trust" is not permission to skip reading the code; every tier requires reading and understanding what ships.
 
 ### 3. Understanding Over Acceptance
 
@@ -62,11 +64,13 @@ Code that works but nobody understands is a liability that compounds over time. 
 Always know where code came from and what that origin implies.
 
 Provenance categories:
-- **Human original**: Lowest inherent risk
+- **Human original**: Author understood it while writing; still needs the same acceptance criteria
 - **AI generated, human verified**: Risk depends on verification depth
 - **AI generated, lightly reviewed**: Higher risk
 - **AI generated, unreviewed**: Highest risk
 - **Mixed provenance**: Risk depends on integration verification
+
+Provenance tells you where to focus review; it does not prove quality. Human-written and AI-generated code face the same evidence-based acceptance criteria.
 
 Track provenance for: incident investigation, modification planning, risk assessment, IP/license compliance.
 
@@ -92,7 +96,9 @@ Recalibrate when: production incidents occur, AI capabilities change, team compo
 Risk Score = (Impact x 3) + (Reversibility x 2) + (Exposure x 2) + Compliance
 ```
 
-Range: 0 (minimal) to 47 (maximum)
+Range: 7 (minimal) to 45 (maximum). Impact, Reversibility, and Exposure each start at 1, so the minimum is 7.
+
+The score is a routing aid, not an assurance result. It decides how much verification the change gets; a human stays accountable for accepting the result.
 
 ### Dimension 1: Impact (1-5) — Worst-case if code has a bug
 
@@ -124,29 +130,33 @@ Range: 0 (minimal) to 47 (maximum)
 | 4 | External limited | Beta features, specific customer segment |
 | 5 | Public/Universal | Public website, main API, critical service |
 
-### Dimension 4: Compliance (0-10) — Regulatory requirements
+### Dimension 4: Compliance (0-10) — Obligations in scope for this change
 
-| Score | Burden | Examples |
-|-------|--------|---------|
+| Score | Obligations | Examples |
+|-------|-------------|---------|
 | 0 | None | Internal tooling, general business logic |
-| 2 | Basic | Standard web security, data retention |
-| 4 | Moderate | GDPR, accessibility, SOC2 |
-| 6 | Significant | HIPAA, PCI-DSS, SOX |
-| 8 | Critical | FDA, financial trading regulations |
-| 10 | Existential | Critical infrastructure, safety systems |
+| 2 | Basic practices, no formal obligations | Standard web security, data retention |
+| 4 | Regulated data or documented controls in scope | Personal data under privacy law, accessibility, audited controls |
+| 6 | Mandatory approvals or audit evidence required | Health records, cardholder data, financial reporting controls |
+| 8 | Severe penalties or mandatory reporting | Medical device software, trading systems, safety functions |
+| 10 | Existential | Critical infrastructure, life-safety systems |
+
+Score the obligations that apply to this specific change, not the name of a regime. The same regulation can score differently depending on what data and controls the change touches.
 
 ### Trust Level Mapping
 
-| Risk Score | Trust Level | Verification Time |
+| Risk Score | Trust Level | Typical Effort |
 |------------|-------------|-------------------|
-| 0-10 | High Trust | 5-10 min |
-| 11-20 | Moderate Trust | 15-30 min |
-| 21-30 | Guarded Trust | 30-60 min |
-| 31-47 | Minimal Trust | 1-3 hours + peer review |
+| 7-10 | High Trust (Tier 1) | 5-10 min |
+| 11-20 | Moderate Trust (Tier 2) | 15-30 min |
+| 21-30 | Guarded Trust (Tier 3) | 30-60 min |
+| 31-45 | Minimal Trust (Tier 4) | 1-3 hours + peer review |
+
+Times are starting estimates, not guarantees. Scale them for change size, system complexity, testability, and reviewer familiarity. The exit criterion is understanding, not elapsed time.
 
 ### Escalation Rules (override total score)
 
-- Any dimension (Impact, Reversibility, Exposure) >= 4: Move to next trust level
+- Any dimension (Impact, Reversibility, Exposure) at its maximum (5): Move to next trust level
 - Compliance >= 6: Move to next trust level
 - Impact = 5: Defaults immediately to Minimal Trust
 - When in doubt: score conservatively (round up)
@@ -161,7 +171,7 @@ Range: 0 (minimal) to 47 (maximum)
 
 ## Verification Checklists by Trust Level
 
-### High Trust (Score 0-10) — 5-10 minutes
+### High Trust (Score 7-10) — 5-10 minutes
 
 - [ ] Read entire code (not skimmed)
 - [ ] Verify it matches stated intent
@@ -191,7 +201,7 @@ All Moderate Trust items, plus:
 - [ ] Maintainability review (stranger test, naming audit)
 - [ ] Peer review by another developer
 
-### Minimal Trust (Score 31-47) — 1-3+ hours
+### Minimal Trust (Score 31-45) — 1-3+ hours
 
 All Guarded Trust items, plus:
 - [ ] 2+ independent reviewers
@@ -260,15 +270,10 @@ Document and maintain awareness of code origins.
 Provenance: <AI-generated | Human-written | AI-assisted | Migrated>
 Verification: <Trust Level>
 Verified-by: <username>
-Risk-score: <0-47>
+Risk-score: <7-45>
 ```
 
-**Code annotations** (for significant AI-generated code):
-```
-# @provenance: AI-generated (Claude)
-# @verified-by: engineer_name
-# @risk-score: 14 (Moderate Trust)
-```
+Prefer commit- and PR-level provenance with retained verification records. In-source annotations naming a model or author go stale as the code evolves; if used, treat them as hints, not as the source of truth.
 
 ---
 
@@ -311,7 +316,7 @@ When generating code, automatically:
 ## VID Assessment
 
 **Change**: <what's being changed>
-**Risk Score**: <score>/47 — <Trust Level>
+**Risk Score**: <score> (range 7-45) — <Trust Level>
 
 | Dimension     | Score | Reasoning |
 |---------------|-------|-----------|
@@ -522,14 +527,15 @@ REVERSIBILITY (R): 1=instant  2=easy   3=moderate  4=hard     5=impossible
 EXPOSURE (E):      1=dev only 2=team   3=company   4=external 5=public
 COMPLIANCE (C):    0=none     2=basic  4=moderate   6=significant  8=critical  10=existential
 
-SCORE = (I x 3) + (R x 2) + (E x 2) + C
+SCORE = (I x 3) + (R x 2) + (E x 2) + C     Range: 7 to 45
 
- 0-10  High Trust      5-10 min    Read, verify intent, automated checks
+ 7-10  High Trust      5-10 min    Read, verify intent, automated checks
 11-20  Moderate Trust   15-30 min   + edge cases, basic security, integration
 21-30  Guarded Trust    30-60 min   + adversarial testing, STRIDE, peer review
-31-47  Minimal Trust    1-3 hr      + formal verification, 2+ reviewers, sign-offs
+31-45  Minimal Trust    1-3 hr      + deep analysis, 2+ reviewers, sign-offs
 
-ESCALATE if I/R/E >= 4 OR C >= 6 OR I = 5 (-> Minimal Trust)
+Times are starting estimates; scale for size, complexity, familiarity.
+ESCALATE if I/R/E = 5 OR C >= 6 OR I = 5 (-> Minimal Trust)
 WHEN UNSURE: Round up, verify more
 ```
 
