@@ -171,6 +171,14 @@ The most valuable contributions come from practitioners:
 
 ---
 
+## Contributor License Agreement
+
+Before we merge your first pull request, we ask you to accept a short Contributor License Agreement. A bot posts it on your pull request. Reply with the sentence it asks for. You only do this once.
+
+You keep the copyright in what you write. Your contribution is shared under the same license as VID, [CC BY-SA 4.0](LICENSE).
+
+---
+
 ## Style Guidelines
 
 ### Writing Style
